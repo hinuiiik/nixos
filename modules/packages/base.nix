@@ -27,6 +27,7 @@
     pkgs.mpv
  #   theos    
 #	inputs.nur-unstable-code.packages.${pkgs.system}.wshowlyrics
+    pkgs.pulseaudio # needed for pactl while still using pipewire
   ];
   
 programs.appimage.enable = true;

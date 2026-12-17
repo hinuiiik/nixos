@@ -8,6 +8,7 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.skwd-wall.homeModules.default
   ];
 
   xdg.configFile."hypr".source =
@@ -35,4 +36,12 @@
       package = pkgs.adw-gtk3;
     };
   };
+  services.skwd-walld = {
+    enable = true;
+    extraPackages = [
+      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.skwd-deck-steamworks
+    ];
+    modelPackage = inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.skwd-lens-model;
+  };
 }
+

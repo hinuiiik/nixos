@@ -31,5 +31,7 @@
     pkgs.exiftool
     pkgs.rclone
     pkgs.gvfs
-  ];
+    pkgs.syncthing
+    pkgs.syncthingtray 
+ ];
 }

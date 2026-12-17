@@ -16,4 +16,8 @@ in
   #services.udisks2.enable = true;
   services.udev.packages = [ customHardwareRules ];
   services.flatpak.enable = true;
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "client";
+  };
 }

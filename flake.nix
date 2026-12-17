@@ -30,20 +30,23 @@
     };
     vscode-server = {
       url = "github:nix-community/nixos-vscode-server";
-     # inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       #      inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia-greeter = {
-        url = "github:noctalia-dev/noctalia-greeter";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-kotonoha = {
-  url = "github:locez/kotonoha";
-  inputs.nixpkgs.follows = "nixpkgs";
-};
+    kotonoha = {
+      url = "github:locez/kotonoha";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    skwd-wall = {
+      url = "github:futurekismo-oss/skwd-wall/nix";
+    };
   };
   nixConfig = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
@@ -59,8 +62,6 @@ kotonoha = {
       agenix,
       lanzaboote,
       dolphin-overlay,
-	#nur-unstable-code
-#	hyprdynamicmonitors,
       ...
     }@inputs:
     let
@@ -108,22 +109,25 @@ kotonoha = {
           ];
         };
     in
-    ({
-      nixosConfigurations.vm = mkSystem {
-        hostModule = ./hosts/vm/configuration.nix;
-        desktopProfile = "persona";
-      };
-      nixosConfigurations.laptop = mkSystem {
-        hostModule = ./hosts/laptop/configuration.nix;
-        desktopProfile = "noctalia";
-      };
-    } // lib.optionalAttrs (builtins.pathExists ./hosts/krish-india-server/configuration.nix) {
-      nixosConfigurations.krish-india-server = mkSystem {
-        hostModule = ./hosts/krish-india-server/configuration.nix;
-        desktopProfile = "plasma";
-        username = "krish";
-        homeModule = ./home/krish;
-        secureBoot = false;
-      };
-    });
+    (
+      {
+        nixosConfigurations.vm = mkSystem {
+          hostModule = ./hosts/vm/configuration.nix;
+          desktopProfile = "persona";
+        };
+        nixosConfigurations.laptop = mkSystem {
+          hostModule = ./hosts/laptop/configuration.nix;
+          desktopProfile = "noctalia";
+        };
+      }
+      // lib.optionalAttrs (builtins.pathExists ./hosts/krish-india-server/configuration.nix) {
+        nixosConfigurations.krish-india-server = mkSystem {
+          hostModule = ./hosts/krish-india-server/configuration.nix;
+          desktopProfile = "plasma";
+          username = "krish";
+          homeModule = ./home/krish;
+          secureBoot = false;
+        };
+      }
+    );
 }
