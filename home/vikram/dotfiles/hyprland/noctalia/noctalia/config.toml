@@ -1,11 +1,15 @@
 [bar.default]
-background_opacity = 0.69999999999999996
+background_opacity = 0.7
 end = [
-    "media",
     "tray",
+    "bar_2",
+    "notes",
+    "bar",
+    "media",
     "clipboard",
     "network",
     "bluetooth",
+    "status",
     "volume",
     "brightness",
     "battery",
@@ -15,10 +19,9 @@ end = [
     "session"
 ]
 margin_ends = 20
-start = [ "launcher", "wallpaper", "mpvpaper", "workspaces" ]
 
 [brightness]
-minimum_brightness = 0.01
+minimum_brightness = 0.0
 
 [hooks]
 battery_charging = ""
@@ -41,10 +44,21 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     enabled = true
     timeout = 300
 
+[lockscreen]
+blurred_desktop = true
+
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
 widget_order = [
+    "lockscreen-login-box@1920x1080@30",
+    "lockscreen-login-box@1920x1080",
+    "lockscreen-login-box@1920x1080@60",
+    "lockscreen-login-box@FALLBACK",
+    "lockscreen-login-box@DP-5",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-4",
+    "lockscreen-login-box@DP-3",
     "lockscreen-login-box@eDP-1",
     "lockscreen-login-box@Virtual-1",
     "lockscreen-widget-0000000000000001",
@@ -56,39 +70,295 @@ widget_order = [
     major_interval = 4
     visible = true
 
+    [lockscreen_widgets.widget."lockscreen-login-box@1920x1080"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 480.0
+    cy = 358.0
+    output = "1920x1080"
+    placement_height = 540.0
+    placement_width = 960.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@1920x1080".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@1920x1080@30"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 480.0
+    cy = 358.0
+    output = "1920x1080@30"
+    placement_height = 540.0
+    placement_width = 960.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@1920x1080@30".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@1920x1080@60"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 480.0
+    cy = 358.0
+    output = "1920x1080@60"
+    placement_height = 540.0
+    placement_width = 960.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@1920x1080@60".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 1024.0
+    cy = 704.0
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-4"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 819.20068359375
+    cy = 826.4000244140625
+    output = "DP-4"
+    placement_height = 1152.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-4".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-5"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1024.0
+    cy = 1006.4000244140625
+    output = "DP-5"
+    placement_height = 1152.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-5".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 989.0000610351562
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
     [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 1024.0
     cy = 832.0
     output = "Virtual-1"
+    placement_height = 0.0
+    placement_width = 0.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@Virtual-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
+        center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 768.0
     cy = 624.0
     output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
+        center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 128.0
@@ -96,6 +366,8 @@ widget_order = [
     cx = 1024.0
     cy = 576.0
     output = "Virtual-1"
+    placement_height = 0.0
+    placement_width = 0.0
     rotation = 0.0
     type = "clock"
 
@@ -105,6 +377,8 @@ widget_order = [
     cx = 768.0
     cy = 368.0
     output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "clock"
 
@@ -116,34 +390,77 @@ picker_placement = "attached"
 video_directory = "~/Wallpapers"
 
 [plugins]
-enabled = [ "noctalia/mpvpaper" ]
+enabled = [ "noctalia/notes", "rylos/usb-manager", "rylos/syncthing" ]
 
 [theme]
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
+custom_palette = "skwd-wall"
 mode = "dark"
-source = "wallpaper"
-wallpaper_scheme = "m3-content"
+source = "custom"
+wallpaper_scheme = "soft"
 
 [wallpaper]
 directory = "/home/vikram/Wallpapers"
+enabled = false
+
+    [wallpaper.automation]
+    interval_seconds = 600
+    pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/vikram/Wallpapers/p3-dark.jpeg"
+    path = "/home/vikram/Wallpapers/osaka7.jpg"
 
     [wallpaper.last]
-    path = "/home/vikram/Wallpapers/p3-dark.jpeg"
+    path = "/home/vikram/Wallpapers/osaka7.jpg"
+
+    [wallpaper.monitors.1920x1080]
+    path = "/home/vikram/Wallpapers/kyoko_1440.png"
+
+    [wallpaper.monitors."1920x1080@60"]
+    path = "/home/vikram/Wallpapers/kyoko_1440.png"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/vikram/Wallpapers/xingchen3.jpg"
+
+    [wallpaper.monitors.DP-4]
+    path = "/home/vikram/Wallpapers/xingchen7.jpg"
+
+    [wallpaper.monitors.DP-5]
+    path = "/home/vikram/Wallpapers/osaka10.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/vikram/Wallpapers/osaka9.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/vikram/Wallpapers/p3-dark.jpeg"
+    path = "/home/vikram/Wallpapers/osaka7.jpg"
+
+[widget.bar]
+type = "rylos/usb-manager:bar"
+
+[widget.bar_2]
+type = "rylos/syncthing:bar"
 
 [widget.clock]
 capsule = true
 format = "{:%H:%M:%S}"
-scale = 1.1000000000000001
+scale = 1.1
+
+    [widget.clock.actions]
+    left = "panel-toggle control-center"
+    right = "panel-toggle control-center calendar"
+
+[widget.media]
+enabled = false
 
 [widget.mpvpaper]
 type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.network]
 show_label = false
+
+[widget.notes]
+type = "noctalia/notes:notes"
+
+[widget.status]
+type = "aristides/udiskie:status"

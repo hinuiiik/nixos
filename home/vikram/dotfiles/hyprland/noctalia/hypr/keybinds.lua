@@ -6,6 +6,7 @@ local menu        = "hyprlauncher"
 local browser = "zen-beta"
 local editor = "kate"
 local taskManager = "missioncenter"
+local wallpaperConfig = "skwd-wall-v2"
 
 -- hl.bind(
 --     mainMod .. " + A",
@@ -20,7 +21,7 @@ hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(taskManager))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
-
+hl.bind(mainMod .. " + Shift + W", hl.dsp.exec_cmd(wallpaperConfig))
 
 local ipc = "noctalia msg "
 
